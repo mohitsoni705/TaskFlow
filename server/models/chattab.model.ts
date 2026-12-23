@@ -80,3 +80,25 @@ export const deleteChatTab = async (
     await session.endSession();
   }
 };
+export const deleteChatTabAll= async(id:mongoose.Types.ObjectId)=>{
+  const session = await mongoose.startSession();
+  try{
+    session.startTransaction();
+    //delete all chatbot associated with this owner id
+    await ChatbotModel.deleteMany({
+      owner:id
+    },{session})
+    
+    // then delete all chattab
+    await ChatTabModel.deleteMany({
+      owner:id
+    },{session})
+    await session.commitTransaction();
+  }catch(error){
+    await session.abortTransaction();
+    throw error;
+  }finally{
+    await session.endSession();
+  }
+}
+

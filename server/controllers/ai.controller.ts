@@ -1,8 +1,10 @@
 import type { Request, Response } from "express";
 import mongoose from "mongoose";
-import { getAiResponse, suggestTaskEstimate } from "../ai.service.ts";
+import { suggestTaskEstimate } from "../ai.service.ts";
 import { ChatbotModel } from "../models/chatbot.model.ts";
 import { ChatTabModel } from "../models/chattab.model.ts";
+import {taskyAgent} from "../agent/tasky.agent.ts";
+import { logger } from "../logger.ts";
 
 const ownerId = (req: Request) => new mongoose.Types.ObjectId((req as any).userId);
 
@@ -71,16 +73,37 @@ export const askAI = async (req: Request, res: Response) => {
 
     const history = await ChatbotModel.find({ chatTab: chat._id, owner })
       .sort({ createdAt: -1 }).limit(12).lean();
-    const response = await getAiResponse(query, history.reverse().flatMap((item) => [
+
+    const conversation = history.reverse().flatMap((item) => [
       { role: "user" as const, content: item.query },
       { role: "assistant" as const, content: item.response },
-    ]));
+    ]);
+    const result = await taskyAgent.invoke(
+      {
+        messages: [
+          ...conversation,
+          { role: "user", content: query },
+        ],
+      },
+      { context: { userId: owner.toString() } }
+    );
+
+    const content = result.messages.at(-1)?.content;
+    const response = typeof content === "string"
+      ? content
+      : Array.isArray(content)
+        ? content.map((part) => typeof part === "string" ? part : "text" in part ? part.text : "").join("")
+        : "";
+    if (!response.trim()) throw new Error("Tasky returned an empty response");
+      
     const message = await ChatbotModel.create({ owner, chatTab: chat._id, query, response });
     chat.updatedAt = new Date();
+    logger.info(`AI response generated for chat ${chat._id} ${message} `);
     await chat.save();
     return res.json({ success: true, chat, message });
   } catch (err) {
     console.error(err);
+    logger.error("Error occurred while generating AI response");
     return res.status(500).json({ success: false, message: "AI service unavailable." });
   }
 };

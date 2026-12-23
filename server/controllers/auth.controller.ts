@@ -1,7 +1,11 @@
-import { createUser, nameExist , mailExist, UserModel } from "../models/user.model.ts";
+import { createUser, nameExist , mailExist, UserModel, idExist } from "../models/user.model.ts";
 import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";``
 import jwt from "jsonwebtoken";
+import { deleteTaskAll } from "../models/task.model.ts";
+import { BoardModel } from "../models/board.model.ts";
+import { ChatbotModel } from "../models/chatbot.model.ts";
+import { ChatTabModel, deleteChatTab, deleteChatTabAll } from "../models/chattab.model.ts";
 
 
 export const signUp = async(req:Request,res:Response)=>{
@@ -46,4 +50,27 @@ export const login = async(req:Request,res:Response)=>{
         token,
         msg:"You have signed up successfully"
     })
+}
+
+
+export const deleteUser = (req:Request , res:Response) =>{
+    const {id} =   req.params;
+
+    // const existingId = await idExist(id as string);
+
+    // if(existingId){
+
+        // try{
+        // }
+        //     await BoardModel.deletMany({id});
+        //     await deleteTaskAll(id  as string);
+        //     await deleteChatTabAll(id  as string);
+             
+        // }
+    // }
+    //check it existing if yes then delete 
+    // then resposnese status 200
+    //if not exist then return status code with error  user id not exist along with all his data 
+
+
 }
