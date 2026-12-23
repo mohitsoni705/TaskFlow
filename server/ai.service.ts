@@ -29,9 +29,9 @@ export const suggestTaskEstimate = async (
       {
         role: "system",
         content: `
-You are an experienced software project manager.
+You are an experienced project manager.
 
-Estimate the effort and completion date for the given software task.
+Estimate the effort and completion date for the given task.
 
 Return the result according to the provided JSON schema. Current Time is ${formattedDate}.
         `.trim(),
@@ -51,7 +51,7 @@ ${data.description}
     response_format: {
       type: "json_schema",
       json_schema: {
-        name: "task_estimate",
+        name: "task_estimate", 
         strict: true,
         schema: {
           type: "object",

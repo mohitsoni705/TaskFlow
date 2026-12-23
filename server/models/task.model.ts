@@ -84,3 +84,5 @@ const taskSchema = new Schema<ITask>(
 );
 
 export const TaskModel = model("todo",taskSchema);
+export const deleteTaskAll = async(id:string)=>await TaskModel.deleteMany({id});
+
