@@ -1,5 +1,5 @@
 // import { password } from "bun";
-import mongoose ,{model , Schema} from "mongoose";
+import mongoose ,{model , Schema, type ObjectId} from "mongoose";
 
 export interface IUser{
     name:string,
@@ -35,3 +35,4 @@ export const createUser = async({name,email,password}:IUser)=>{
        const savedUser = await newUser.save();
        return savedUser;
 }
+export const idExist = async(id:string) => await UserModel.findOne({id});
