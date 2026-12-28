@@ -78,11 +78,11 @@ const Settings = () => {
     <div className="mx-auto w-full max-w-5xl">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Settings</h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Manage your account and preferences</p>
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100">Settings</h1>
+          <p className="mt-2 text-base md:text-lg text-gray-500 dark:text-gray-400">Manage your account and preferences</p>
         </div>
         {saved && (
-          <div className="flex items-center gap-2 rounded-full bg-green-50 px-3 py-2 text-sm font-medium text-green-700 dark:bg-green-950/40 dark:text-green-400">
+          <div className="flex items-center gap-2 rounded-full bg-green-50 px-4 py-2.5 text-base font-medium text-green-700 dark:bg-green-950/40 dark:text-green-400">
             <Check size={16} /> Saved
           </div>
         )}
@@ -95,32 +95,32 @@ const Settings = () => {
                 <UserRound size={21} />
               </div>
               <div>
-                <h2 className="font-semibold text-gray-900 dark:text-gray-100">Profile</h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Personal account information</p>
+                <h2 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-gray-100">Profile</h2>
+                <p className="text-base md:text-lg text-gray-500 dark:text-gray-400">Personal account information</p>
               </div>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="text-base md:text-lg font-medium text-gray-700 dark:text-gray-300">
                 Display name
                 <input
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-3 text-sm text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:ring-purple-950"
+                  className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-base md:text-lg text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:ring-purple-950"
                 />
               </label>
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="text-base md:text-lg font-medium text-gray-700 dark:text-gray-300">
                 Email address
                 <input
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="you@example.com"
                   type="email"
-                  className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-3 text-sm text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:ring-purple-950"
+                  className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-base md:text-lg text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:ring-purple-950"
                 />
               </label>
             </div>
             <div className="mt-5 flex justify-end">
-              <button onClick={saveProfile} className="rounded-xl bg-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-700">
+              <button onClick={saveProfile} className="rounded-xl bg-purple-600 px-5 py-3 text-base md:text-lg font-semibold text-white transition hover:bg-purple-700">
                 Save profile
               </button>
             </div>
@@ -128,8 +128,8 @@ const Settings = () => {
 
           <section id="appearance" className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 md:p-6">
             <div className="mb-5">
-              <h2 className="font-semibold text-gray-900 dark:text-gray-100">Appearance</h2>
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Choose how TaskFlow looks on this device</p>
+              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-gray-100">Appearance</h2>
+              <p className="mt-1 text-base md:text-lg text-gray-500 dark:text-gray-400">Choose how TaskFlow looks on this device</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
@@ -153,8 +153,8 @@ const Settings = () => {
                       <Icon size={18} />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{label}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">{id === "light" ? "Bright workspace" : "Easy on the eyes"}</p>
+                      <p className="text-base md:text-lg font-semibold text-gray-900 dark:text-gray-100">{label}</p>
+                      <p className="text-sm md:text-base text-gray-500 dark:text-gray-400">{id === "light" ? "Bright workspace" : "Easy on the eyes"}</p>
                     </div>
                     {selected && <Check size={17} className="text-purple-600 dark:text-purple-400" />}
                   </button>
@@ -165,8 +165,8 @@ const Settings = () => {
 
           <section id="tasky-ai" className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 md:p-6">
             <div className="mb-5">
-              <h2 className="font-semibold text-gray-900 dark:text-gray-100">Tasky AI</h2>
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Choose how Tasky responds to you</p>
+              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-gray-100">Tasky AI</h2>
+              <p className="mt-1 text-base md:text-lg text-gray-500 dark:text-gray-400">Choose how Tasky responds to you</p>
             </div>
             <div className="grid gap-3 md:grid-cols-3">
               {aiRoles.map((item) => (
@@ -181,8 +181,8 @@ const Settings = () => {
                 >
                   {role === item.id && <Check size={16} className="absolute right-3 top-3 text-purple-600 dark:text-purple-400" />}
                   <Bot size={20} className={role === item.id ? "text-purple-600 dark:text-purple-400" : "text-gray-400"} />
-                  <p className="mt-3 text-sm font-semibold text-gray-900 dark:text-gray-100">{item.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-gray-400">{item.description}</p>
+                  <p className="mt-3 text-base md:text-lg font-semibold text-gray-900 dark:text-gray-100">{item.name}</p>
+                  <p className="mt-1 text-sm md:text-base leading-relaxed text-gray-500 dark:text-gray-400">{item.description}</p>
                 </button>
               ))}
             </div>
@@ -192,8 +192,8 @@ const Settings = () => {
                   <Bell size={18} />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900 dark:text-gray-100">Notifications</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Task and AI updates</p>
+                  <p className="text-base md:text-lg font-medium text-gray-900 dark:text-gray-100">Notifications</p>
+                  <p className="text-sm md:text-base text-gray-500 dark:text-gray-400">Task and AI updates</p>
                 </div>
               </div>
               <button
@@ -208,49 +208,49 @@ const Settings = () => {
 
           <section id="security" className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 md:p-6">
             <div className="mb-2">
-              <h2 className="font-semibold text-gray-900 dark:text-gray-100">Security</h2>
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Protect your TaskFlow account</p>
+              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-gray-100">Security</h2>
+              <p className="mt-1 text-base md:text-lg text-gray-500 dark:text-gray-400">Protect your TaskFlow account</p>
             </div>
 
             <div className="mt-4 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
               <AlertTriangle size={18} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-semibold">Security services unavailable</p>
-                <p className="mt-0.5 text-xs opacity-80">Email, password, and account deletion services are temporarily unavailable.</p>
+                <p className="text-base md:text-lg font-semibold">Security services unavailable</p>
+                <p className="mt-0.5 text-sm md:text-base opacity-80">Email, password, and account deletion services are temporarily unavailable.</p>
               </div>
             </div>
 
             <button disabled className="mt-4 flex w-full cursor-not-allowed items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-left opacity-60 dark:border-gray-700">
               <Mail size={18} className="text-gray-500 dark:text-gray-400" />
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900 dark:text-gray-100">Change email address</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{email || "No email configured"}</p>
+                <p className="text-base md:text-lg font-medium text-gray-900 dark:text-gray-100">Change email address</p>
+                <p className="text-sm md:text-base text-gray-500 dark:text-gray-400">{email || "No email configured"}</p>
               </div>
-              <span className="rounded-full bg-gray-100 px-2 py-1 text-[10px] font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400">Unavailable</span>
+              <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs md:text-sm font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400">Unavailable</span>
             </button>
 
             <button disabled className="mt-3 flex w-full cursor-not-allowed items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-left opacity-60 dark:border-gray-700">
               <LockKeyhole size={18} className="text-gray-500 dark:text-gray-400" />
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900 dark:text-gray-100">Change password</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Update your account password</p>
+                <p className="text-base md:text-lg font-medium text-gray-900 dark:text-gray-100">Change password</p>
+                <p className="text-sm md:text-base text-gray-500 dark:text-gray-400">Update your account password</p>
               </div>
-              <span className="rounded-full bg-gray-100 px-2 py-1 text-[10px] font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400">Unavailable</span>
+              <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs md:text-sm font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400">Unavailable</span>
             </button>
 
             <div className="mt-5 border-t border-gray-100 pt-5 dark:border-gray-800">
               <button onClick={handleLogout} className="mb-2 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-gray-700 transition hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800">
                 <LogOut size={18} />
                 <div className="flex-1">
-                  <p className="text-sm font-semibold">Sign out</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Sign out of this account</p>
+                  <p className="text-base md:text-lg font-semibold">Sign out</p>
+                  <p className="text-sm md:text-base text-gray-500 dark:text-gray-400">Sign out of this account</p>
                 </div>
               </button>
               <button disabled className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-left text-red-600 opacity-60 dark:text-red-400">
                 <Trash2 size={18} />
                 <div className="flex-1">
-                  <p className="text-sm font-semibold">Delete account</p>
-                  <p className="text-xs text-red-500/80 dark:text-red-400/70">Permanently remove your account</p>
+                  <p className="text-base md:text-lg font-semibold">Delete account</p>
+                  <p className="text-sm md:text-base text-red-500/80 dark:text-red-400/70">Permanently remove your account</p>
                 </div>
               </button>
             </div>
