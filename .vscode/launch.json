@@ -1,0 +1,79 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Works out of the box (no extension needed). Node 24 runs the TS directly.
+      "name": "Server: Node (debug)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/index.ts",
+      "cwd": "${workspaceFolder}/server",
+      "runtimeArgs": ["--experimental-transform-types", "--no-warnings"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      // Requires the "Bun for Visual Studio Code" extension (oven.bun-vscode).
+      "name": "Server: Bun (debug)",
+      "type": "bun",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/index.ts",
+      "cwd": "${workspaceFolder}/server",
+      "runtime": "bun",
+      "watchMode": false,
+      "stopOnEntry": false
+    },
+    {
+      "name": "Client: Vite dev server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/client"
+    },
+    {
+      "name": "Client: Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/client",
+      "sourceMaps": true
+    },
+    {
+      "name": "Client: Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/client",
+      "sourceMaps": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack (Node server + Vite + Chrome)",
+      "configurations": [
+        "Server: Node (debug)",
+        "Client: Vite dev server",
+        "Client: Chrome"
+      ],
+      "stopAll": true
+    },
+    {
+      "name": "Full Stack (Node server + Vite + Edge)",
+      "configurations": [
+        "Server: Node (debug)",
+        "Client: Vite dev server",
+        "Client: Edge"
+      ],
+      "stopAll": true
+    },
+    {
+      "name": "Full Stack (Bun server + Vite + Chrome)",
+      "configurations": [
+        "Server: Bun (debug)",
+        "Client: Vite dev server",
+        "Client: Chrome"
+      ],
+      "stopAll": true
+    }
+  ]
+}

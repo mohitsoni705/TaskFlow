@@ -6,6 +6,7 @@ import { deleteTaskAll } from "../models/task.model.ts";
 import { BoardModel } from "../models/board.model.ts";
 import { ChatbotModel } from "../models/chatbot.model.ts";
 import { ChatTabModel, deleteChatTab, deleteChatTabAll } from "../models/chattab.model.ts";
+import { logger } from "../logger.ts";
 
 
 export const signUp = async(req:Request,res:Response)=>{
@@ -25,9 +26,11 @@ export const signUp = async(req:Request,res:Response)=>{
     const password = await bcrypt.hash(pass, 5);
     const user = await createUser({name,email,password});
     const token = jwt.sign(
-        { user_id: user?._id, username: user?.name },
+        { user_id: user?._id, username: user?.name, name: user?.name, email: user?.email },
         process.env.JWT_SECRET as string
     );
+    logger.info(`Information about login user_id: ${user?._id} username: ${user?.name}, name: ${user?.name}, email: ${user?.email},`)
+
     return res.status(201).json({
         success: true,
         message: "User created successfully",
@@ -36,16 +39,20 @@ export const signUp = async(req:Request,res:Response)=>{
 }
 
 export const login = async(req:Request,res:Response)=>{
-    const {username,email,pass}=req.body;
+    const {email,pass}=req.body;
     const existing = await UserModel.find({email});
-    console.log(existing);
     const check = await bcrypt.compare(pass,existing[0]?.password as string);
     if(!check){
         return res.status(401).json({
             "message":"Invalid credentials"
         })
     }
-    const token = jwt.sign({user_id:existing[0]?._id , username:username},process.env.JWT_SECRET as string);
+    const token = jwt.sign({
+        user_id: existing[0]?._id,
+        username: existing[0]?.name,
+        name: existing[0]?.name,
+        email: existing[0]?.email,
+    },process.env.JWT_SECRET as string);
     res.json({
         token,
         msg:"You have signed up successfully"

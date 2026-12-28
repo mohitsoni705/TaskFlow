@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import {ProtectedRoute} from './pages/ProtectedRoute.tsx'
 import Boards from './pages/Boards.tsx'
 import AskTasky from './pages/AskTasky.tsx'
+import Settings from './pages/Settings.tsx'
 
 const App = () => {
   return (
@@ -32,6 +33,12 @@ const App = () => {
             <AskTasky/>
           </ProtectedRoute>
         }/>
+        <Route path="/settings" element={
+          <ProtectedRoute>
+            <Settings/>
+            </ProtectedRoute>
+            }
+          />
         </Route>
       </Routes>
       </BrowserRouter>
