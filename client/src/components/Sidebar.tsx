@@ -1,6 +1,5 @@
-import { CalendarCheckIcon, KanbanSquare, LayoutDashboard, LogOut, Sparkles } from "lucide-react";
-import { NavLink, useNavigate } from "react-router-dom";
-import ThemeToggle from "./ThemeToggle";
+import { CalendarCheckIcon, KanbanSquare, LayoutDashboard, Settings, Sparkles, X } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 const menuItems = [
   {
@@ -18,27 +17,45 @@ const menuItems = [
     path: "/ask-tasky",
     icon: Sparkles,
   },
+  {
+    name: "Settings",
+    path: "/settings",
+    icon: Settings,
+  },
 ];
-const Sidebar = () => {
-    const navigate = useNavigate();
-    const handleLogoutButton=()=>{
-           localStorage.removeItem("token");
-           navigate("/signin");
-      }
+interface SidebarProps {
+  className?: string;
+  onNavigate?: () => void;
+  onClose?: () => void;
+}
+
+const Sidebar = ({ className = "", onNavigate, onClose }: SidebarProps) => {
   return (
-    <aside className="flex h-screen  w-64 flex-col justify-between border-r border-gray-300 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 p-5">
+    <aside className={`flex h-screen w-64 shrink-0 flex-col border-r border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 ${className}`}>
       <div>
-        <h1 className="mb-8 text-2xl flex flex-row items-center gap-2 font-semibold dark:text-gray-100">
+        <div className="mb-8 flex items-center justify-between">
+          <h1 className="flex items-center gap-2 text-2xl font-semibold text-gray-900 dark:text-gray-100">
             <span className="text-purple-600 dark:text-purple-400">
-            <CalendarCheckIcon/>
+              <CalendarCheckIcon />
             </span>
-          TaskFlow
-        </h1>
+            TaskFlow
+          </h1>
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+              aria-label="Close sidebar"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
         <nav className="space-y-2">
           {menuItems.map(({ name, path, icon: Icon }) => (
             <NavLink
               key={name}
               to={path}
+              onClick={onNavigate}
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition
                 ${
@@ -53,16 +70,6 @@ const Sidebar = () => {
             </NavLink>
           ))}
         </nav>
-      </div>
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 px-2">
-          <ThemeToggle />
-          <span className="text-xs text-gray-500 dark:text-gray-400">Toggle theme</span>
-        </div>
-        <button className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-500 transition hover:bg-red-50 dark:hover:bg-red-950/50" onClick={handleLogoutButton}>
-          <LogOut size={20} />
-          Logout
-        </button>
       </div>
     </aside>
   );

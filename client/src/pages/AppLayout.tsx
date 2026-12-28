@@ -1,69 +1,50 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { LogOut, CalendarCheckIcon, LayoutDashboard, KanbanSquare, Sparkles } from "lucide-react";
+import { Outlet } from "react-router-dom";
+import { useState } from "react";
+import { CalendarCheckIcon, Menu } from "lucide-react";
 import Sidebar from "../components/Sidebar";
-import ThemeToggle from "../components/ThemeToggle";
-
-const navigationItems = [
-  { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-  { name: "My Boards", path: "/boards", icon: KanbanSquare },
-  { name: "Ask Tasky", path: "/ask-tasky", icon: Sparkles },
-];
 
 export const AppLayout = () => {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/signin");
-  };
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-gray-50 dark:bg-gray-950">
       {/* Mobile Top Navbar */}
-      <header className="flex flex-col md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-5 pt-4 pb-2 gap-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-lg text-gray-900 dark:text-gray-100">
-            <span className="text-purple-600 dark:text-purple-400">
-              <CalendarCheckIcon size={20} />
-            </span>
-            <span>TaskFlow</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <ThemeToggle />
-            <button
-              onClick={handleLogout}
-              className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg transition-colors cursor-pointer"
-              aria-label="Logout"
-            >
-              <LogOut size={18} />
-            </button>
-          </div>
+      <header className="flex items-center justify-between md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3">
+        <button
+          onClick={() => setIsSidebarOpen(true)}
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+          aria-label="Open sidebar"
+        >
+          <Menu size={21} />
+        </button>
+        <div className="flex items-center gap-2 font-bold text-lg text-gray-900 dark:text-gray-100">
+          <span className="text-purple-600 dark:text-purple-400">
+            <CalendarCheckIcon size={20} />
+          </span>
+          <span>TaskFlow</span>
         </div>
-
-        {/* Mobile Navigation Tabs */}
-        <div className="flex gap-2">
-          {navigationItems.map(({ name, path, icon: Icon }) => (
-            <NavLink
-              key={name}
-              to={path}
-              className={({ isActive }) =>
-                `flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition
-                ${
-                  isActive
-                    ? "bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400"
-                    : "text-gray-600 dark:text-gray-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-400"
-                }`
-              }
-            >
-              <Icon size={16} />
-              <span>{name}</span>
-            </NavLink>
-          ))}
-        </div>
+        <div className="h-10 w-10" aria-hidden="true" />
       </header>
 
+      {isSidebarOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <button
+            className="absolute inset-0 h-full w-full bg-black/40"
+            onClick={() => setIsSidebarOpen(false)}
+            aria-label="Close sidebar"
+          />
+          <div className="relative h-dvh w-1/2 shadow-xl">
+            <Sidebar
+              className="h-dvh w-full"
+              onNavigate={() => setIsSidebarOpen(false)}
+              onClose={() => setIsSidebarOpen(false)}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Sidebar (Desktop only) */}
-      <div className="hidden md:block">
+      <div className="hidden h-screen shrink-0 md:sticky md:top-0 md:block">
         <Sidebar />
       </div>
 
