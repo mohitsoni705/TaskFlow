@@ -242,7 +242,7 @@ const AskTasky = () => {
               {messages.map((m) => (
                 <div key={m._id} className="space-y-4">
                   <div className="flex justify-end">
-                    <div className="max-w-[80%] rounded-2xl rounded-br-sm bg-purple-600 px-4 py-2.5 text-sm text-white whitespace-pre-wrap break-words">
+                    <div className="max-w-[92%] sm:max-w-[80%] rounded-2xl rounded-br-sm bg-purple-600 px-4 py-2.5 text-sm text-white whitespace-pre-wrap break-words">
                       {m.query}
                     </div>
                   </div>
