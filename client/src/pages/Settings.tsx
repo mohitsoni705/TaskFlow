@@ -14,6 +14,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { updateUser } from "../services/authService";
 
 const aiRoles = [
   { id: "balanced", name: "Balanced", description: "Helpful and concise responses" },
@@ -37,17 +38,24 @@ const getTokenPayload = () => {
 
 const getInitialName = () => {
   const payload = getTokenPayload();
-  return payload?.username || payload?.name || localStorage.getItem("taskflow-profile-name") || "TaskFlow User";
+  return localStorage.getItem("taskflow-profile-name") || payload?.username || payload?.name || "TaskFlow User";
 };
 
 const getInitialEmail = () => {
   const payload = getTokenPayload();
-  return payload?.email || localStorage.getItem("taskflow-profile-email") || "";
+  return localStorage.getItem("taskflow-profile-email") || payload?.email || "";
 };
+
+const getInitialId = () =>{
+  const payload = getTokenPayload();
+  return payload?.user_id || null;
+}
 
 const Settings = () => {
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
+  const [response , setResponse ] = useState<any>(null);
+  const userId = getInitialId();
+  const {theme, toggleTheme } = useTheme();
   const [name, setName] = useState(getInitialName);
   const [email, setEmail] = useState(getInitialEmail);
   const [role, setRole] = useState(() => localStorage.getItem("taskflow-ai-role") || "balanced");
@@ -55,18 +63,11 @@ const Settings = () => {
     () => localStorage.getItem("taskflow-notifications") !== "false",
   );
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
   const flashSaved = () => {
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2200);
-  };
-
-  const saveProfile = () => {
-    localStorage.setItem("taskflow-profile-name", name.trim() || "TaskFlow User");
-    localStorage.setItem("taskflow-profile-email", email.trim());
-    localStorage.setItem("taskflow-ai-role", role);
-    localStorage.setItem("taskflow-notifications", String(notifications));
-    flashSaved();
   };
 
   const handleLogout = () => {
@@ -74,6 +75,27 @@ const Settings = () => {
     navigate("/signin");
   };
 
+  const handleUpdateNameAndEmail = async()=>{
+    try {
+      const res = await updateUser({name ,email , userId});
+      localStorage.setItem("taskflow-profile-name", name.trim() || "TaskFlow User");
+      localStorage.setItem("taskflow-profile-email", email.trim());
+      localStorage.setItem("taskflow-ai-role", role);
+      localStorage.setItem("taskflow-notifications", String(notifications));
+      setName(name.trim());
+      setEmail(email.trim());
+      setResponse(res);
+      setSaveError(false);
+    } catch (error: any) {
+      setResponse({
+        data: {
+          message: error.response?.data?.message || "Could not save your profile. Please try again.",
+        },
+      });
+      setSaveError(true);
+    }
+    flashSaved();
+  }
   return (
     <div className="mx-auto w-full max-w-5xl">
       <div className="mb-6 flex items-center justify-between">
@@ -82,8 +104,8 @@ const Settings = () => {
           <p className="mt-2 text-base md:text-lg text-gray-500 dark:text-gray-400">Manage your account and preferences</p>
         </div>
         {saved && (
-          <div className="flex items-center gap-2 rounded-full bg-green-50 px-4 py-2.5 text-base font-medium text-green-700 dark:bg-green-950/40 dark:text-green-400">
-            <Check size={16} /> Saved
+          <div className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-base font-medium ${saveError ? "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400" : "bg-green-50 text-green-700 dark:bg-green-950/40 dark:text-green-400"}`} role={saveError ? "alert" : "status"}>
+            {saveError ? <AlertTriangle size={16} /> : <Check size={16} />}{response?.data?.message ?? "Something went wrong"}
           </div>
         )}
       </div>
@@ -92,7 +114,7 @@ const Settings = () => {
           <section id="profile" className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 md:p-6">
             <div className="mb-5 flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">
-                <UserRound size={21} />
+                <UserRound size={21} /> {}
               </div>
               <div>
                 <h2 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-gray-100">Profile</h2>
@@ -111,16 +133,16 @@ const Settings = () => {
               <label className="text-base md:text-lg font-medium text-gray-700 dark:text-gray-300">
                 Email address
                 <input
+                  disabled
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
                   placeholder="you@example.com"
                   type="email"
-                  className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-base md:text-lg text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:ring-purple-950"
+                  className="mt-2 w-full cursor-not-allowed rounded-xl border border-gray-200 bg-gray-100 px-4 py-3.5 text-base md:text-lg text-gray-500 outline-none dark:border-gray-700 dark:bg-gray-700 dark:text-gray-400"
                 />
               </label>
             </div>
             <div className="mt-5 flex justify-end">
-              <button onClick={saveProfile} className="rounded-xl bg-purple-600 px-5 py-3 text-base md:text-lg font-semibold text-white transition hover:bg-purple-700">
+              <button onClick={handleUpdateNameAndEmail} className="rounded-xl bg-purple-600 px-5 py-3 text-base md:text-lg font-semibold text-white transition hover:bg-purple-700">
                 Save profile
               </button>
             </div>

@@ -10,3 +10,8 @@ export const signup:any = ({name , email , password}:any)=>api.post("/signup",{
     email,
     password
 })
+export const updateUser:any = ({name,email,userId}:any)=>api.patch(`/auth/update`,{
+    name,
+    email,
+    userId
+})
