@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plus, X, Trash2, Pencil, ChevronRight, ChevronLeft, Move } from "lucide-react";
+import { Plus, X, Trash2, Pencil, ChevronRight, ChevronLeft, Move, CalendarDays, Clock3 } from "lucide-react";
 import api from "../services/api";
 import AddTodoModel from "./AddTodoModel";
 
@@ -262,10 +262,10 @@ export default function BoardTasksModal({
                           </div>
 
                           <div className="flex justify-between items-center text-[10px] text-gray-500 dark:text-gray-400 pt-2 border-t border-gray-50 dark:border-gray-800">
-                            <span>📅 {task.dueDate ? new Date(task.dueDate).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "No due date"}</span>
+                            <span className="flex items-center gap-1"><CalendarDays size={12} aria-hidden="true" />{task.dueDate ? new Date(task.dueDate).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "No due date"}</span>
                             {task.estimatedEffort && (
                               <span className="font-semibold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/30 px-1.5 py-0.5 rounded-md">
-                                ⏱️ {task.estimatedEffort}
+                                <Clock3 size={12} className="mr-1 inline" aria-hidden="true" />{task.estimatedEffort}
                               </span>
                             )}
                           </div>

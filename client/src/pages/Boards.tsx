@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FolderKanban } from "lucide-react";
 import BoardCard from "../components/BoardCard";
 import BoardTasksModal from "../components/BoardTasksModal";
 import AddBoardModel, { type EditData } from "../components/AddBoardModel";
@@ -82,7 +83,7 @@ const Boards = () => {
         <div className="flex justify-center items-center h-48 text-gray-400 dark:text-gray-500">Loading...</div>
       ) : boards.length === 0 ? (
         <div className="flex flex-col items-center justify-center h-64 border border-dashed border-gray-200 dark:border-gray-700 rounded-2xl bg-white dark:bg-gray-900 p-8">
-          <div className="text-2xl mb-2">📁</div>
+          <FolderKanban size={30} className="mb-2 text-purple-500" aria-hidden="true" />
           <h3 className="font-bold text-gray-900 dark:text-gray-100 mb-2">No Boards Found</h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">Go to your Dashboard to create a new board!</p>
         </div>

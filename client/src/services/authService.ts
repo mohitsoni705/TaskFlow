@@ -10,8 +10,9 @@ export const signup:any = ({name , email , password}:any)=>api.post("/signup",{
     email,
     password
 })
-export const updateUser:any = ({name,email,userId}:any)=>api.patch(`/auth/update`,{
+export const updateUser:any = ({name}:any)=>api.patch(`/auth/update`,{
     name,
-    email,
-    userId
 })
+export const requestEmailChange:any = (email:string)=>api.post("/auth/email-change/request", { email });
+export const verifyEmailChange:any = (otp:string)=>api.post("/auth/email-change/verify", { otp });
+export const deleteAccount:any = ()=>api.delete("/auth/account");

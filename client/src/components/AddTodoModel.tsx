@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { CircleDot, Sparkles, X } from "lucide-react";
 import api from "../services/api";
 
 export interface EditTodoData {
@@ -132,7 +133,7 @@ export default function AddTodoModel({
           <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
             {onEdit ? "Edit Task" : "Add New Task"}
           </h2>
-          <button onClick={onClose} className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer">✕</button>
+          <button onClick={onClose} aria-label="Close" className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer"><X size={18} /></button>
         </div>
 
         {/* Error message */}
@@ -163,15 +164,15 @@ export default function AddTodoModel({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Priority</label>
+              <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400"><CircleDot size={13} aria-hidden="true" /> Priority</label>
               <select
                 value={priority}
                 onChange={(e: any) => setPriority(e.target.value)}
                 className={fieldClass}
               >
-                <option value="low">🟢 Low</option>
-                <option value="medium">🟡 Medium</option>
-                <option value="high">🔴 High</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
               </select>
             </div>
           </div>
@@ -218,12 +219,12 @@ export default function AddTodoModel({
               </div>
               {estimatedEffort && (
                 <div className="flex items-center gap-2 mt-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-100/50 dark:bg-purple-900/40 px-2 py-1 rounded-md self-start">
-                  ✨ Suggested Effort: {estimatedEffort}
+                  <Sparkles size={13} aria-hidden="true" /> Suggested Effort: {estimatedEffort}
                 </div>
               )}
               {reasoning && (
                   <div className="flex items-center gap-2 mt-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-100/50 dark:bg-purple-900/40 px-2 py-1 rounded-md self-start">
-                  ✨ Reasoning: {reasoning}
+                  <Sparkles size={13} aria-hidden="true" /> Reasoning: {reasoning}
                 </div>
               )}
             </div>

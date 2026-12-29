@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import Input from "./UI/Input";
 import api from "../services/api";
 import { useNavigate } from "react-router-dom";
+import { X } from "lucide-react";
 
 export interface EditData {
   boardId: string;
@@ -75,7 +76,7 @@ export default function AddBoardModel({ isOpen, onClose, onEdit, onSubmit }: Add
       >
         <div className="flex justify-between items-center">
           <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">{onEdit ? "Edit Board" : "Create Board"}</h2>
-          <button onClick={onClose} className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer">✕</button>
+          <button onClick={onClose} aria-label="Close" className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer"><X size={18} /></button>
         </div>
         <div>
           <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Board Title *</label>
