@@ -2,11 +2,9 @@ import { createUser, nameExist , mailExist, UserModel, idExist } from "../models
 import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";``
 import jwt from "jsonwebtoken";
-import { deleteTaskAll } from "../models/task.model.ts";
-import { BoardModel } from "../models/board.model.ts";
-import { ChatbotModel } from "../models/chatbot.model.ts";
-import { ChatTabModel, deleteChatTab, deleteChatTabAll } from "../models/chattab.model.ts";
 import { logger } from "../logger.ts";
+import mongoose from "mongoose";
+import { success } from "zod";
 
 
 export const signUp = async(req:Request,res:Response)=>{
@@ -59,7 +57,48 @@ export const login = async(req:Request,res:Response)=>{
     })
 }
 
-
+export const updateUser = async(req:Request , res:Response) =>{
+    logger.info("Request Reached here")
+    const {name , email ,userId} = req.body;
+    const _id = new mongoose.Types.ObjectId(userId);
+    const existing = await UserModel.findById({_id});
+    if (!existing) {
+        logger.error("No User exist here")
+        return res.status(404).json({
+        success: false,
+        message: "User does not exist."
+        });
+    }
+    const existingName = await UserModel.findOne({name});
+    logger.info(existingName)
+    logger.info("Control reach here")
+    if(existingName){
+        return res.status(409).json({
+            success:false,
+            message:"Name already exist"
+        })
+    }
+ const updateUser =await UserModel.findByIdAndUpdate(_id,{
+    name,
+    email
+ },{
+    new:true,
+    runValidators:true
+ });
+logger.info("Updated user")
+ if(!updateUser){
+    res.status(404).json(
+        {
+            success:false,
+            message:"User Does'nt exist"
+        }
+    )
+ }
+ res.json({
+    success:true,
+    message:"User updated Successfully"
+ })
+}
 export const deleteUser = (req:Request , res:Response) =>{
     const {id} =   req.params;
 
