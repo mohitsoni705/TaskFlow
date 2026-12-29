@@ -1,5 +1,7 @@
 import type { NextFunction, Request,Response } from "express"
-import  jwt, { decode }  from "jsonwebtoken";
+import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
+import { UserModel } from "../models/user.model.ts";
 
 declare global {
   namespace Express {
@@ -7,6 +9,7 @@ declare global {
       user?: {
         id: string;
       };
+      userId?: string;
     }
   }
 }
@@ -23,8 +26,11 @@ const UserAuthMiddleware =async(req:Request,res:Response,next:NextFunction)=>{
     const token = header;
     try{
         const decoded = jwt.verify(token as string , JWT_SECRET)
-        //@ts-ignore
-        req.userId = decoded.user_id;
+        const userId = (decoded as jwt.JwtPayload).user_id as string | undefined;
+        if (!userId || !mongoose.isValidObjectId(userId) || !await UserModel.exists({ _id: userId })) {
+            return res.status(401).json({ message: "Account not found. Please sign in again." });
+        }
+        req.userId = userId;
         next();
     }catch (err) {
         return res.status(403).json({

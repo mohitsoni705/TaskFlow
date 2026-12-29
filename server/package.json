@@ -4,9 +4,11 @@
   "type": "module",
   "private": true,
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/bun": "latest",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "ts-node": "^10.9.2",
     "typescript": "^7.1.2"
   },
@@ -24,6 +26,7 @@
     "@types/dotenv": "^8.2.3",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/mongoose": "^5.11.97",
+    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
@@ -33,6 +36,7 @@
     "langchain": "^1.6.14",
     "langsmith": "^0.16.2",
     "mongoose": "^9.7.2",
+    "nodemailer": "^11.4.1",
     "nodemon": "^3.1.14",
     "winston": "^3.19.0",
     "zod": "^4.6.7"
