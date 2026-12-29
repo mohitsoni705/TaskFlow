@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { MoreVertical, ClipboardList, Pencil, Trash2 } from "lucide-react";
+import { MoreVertical, ClipboardList, Pencil, Trash2, BriefcaseBusiness, Code2, Target, Rocket, BookOpen, PencilLine, Lightbulb, CalendarDays } from "lucide-react";
 
 export interface BoardCardProps {
   title: string;
@@ -11,7 +11,7 @@ export interface BoardCardProps {
   onClick?: () => void;
 }
 
-const EMOJIS = ["💼", "💻", "🎯", "🚀", "📚", "✍️", "💡", "📅"];
+const BOARD_ICONS = [BriefcaseBusiness, Code2, Target, Rocket, BookOpen, PencilLine, Lightbulb, CalendarDays];
 const THEMES = [
   { bg: "bg-violet-50 text-violet-600 dark:bg-violet-900/40 dark:text-violet-400", badge: "bg-violet-50/70 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400" },
   { bg: "bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400", badge: "bg-blue-50/70 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400" },
@@ -41,7 +41,7 @@ const BoardCard = ({
   }, [showMenu]);
 
   const hash = title.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const emoji = EMOJIS[hash % EMOJIS.length];
+  const BoardIcon = BOARD_ICONS[hash % BOARD_ICONS.length];
   const theme = THEMES[hash % THEMES.length];
 
   return (
@@ -50,8 +50,8 @@ const BoardCard = ({
       className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-xs hover:shadow-md hover:border-gray-200 dark:hover:border-gray-700 transition-all flex flex-col min-h-[180px] cursor-pointer relative"
     >
       <div className="flex items-center justify-between mb-4">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl ${theme.bg}`}>
-          {emoji}
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${theme.bg}`}>
+          <BoardIcon size={20} aria-hidden="true" />
         </div>
         <div className="relative" ref={menuRef}>
           <button
