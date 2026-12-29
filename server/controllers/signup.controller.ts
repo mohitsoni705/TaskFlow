@@ -15,8 +15,11 @@ const RESEND_WAIT_MS = 60_000;
 const MAX_OTP_ATTEMPTS = 5;
 
 class SignupVerificationError extends Error {
-  constructor(public status: number, message: string) {
+  status: number;
+
+  constructor(status: number, message: string) {
     super(message);
+    this.status = status;
   }
 }
 
